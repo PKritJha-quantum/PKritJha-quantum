@@ -1,93 +1,165 @@
 <svg width="1000" height="240" viewBox="0 0 1000 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Deep Obsidian, Emerald & Subtle Crimson Cyberpunk Base -->
+    <!-- Obsidian, Deep Emerald & Crimson Base -->
     <linearGradient id="bg" x1="0" y1="0" x2="1000" y2="240" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#050807"/>
-      <stop offset="40%" stop-color="#091A14"/>
-      <stop offset="72%" stop-color="#06282E"/>
-      <stop offset="100%" stop-color="#14090A"/>
+      <stop offset="45%" stop-color="#081712"/>
+      <stop offset="76%" stop-color="#062228"/>
+      <stop offset="100%" stop-color="#120809"/>
     </linearGradient>
 
-    <!-- Animated Emerald, Gold & Crimson Border -->
-    <linearGradient id="cyberBorder" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981">
-        <animate attributeName="stop-color" values="#10B981;#F59E0B;#DC2626;#10B981" dur="6s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="50%" stop-color="#F59E0B">
-        <animate attributeName="stop-color" values="#F59E0B;#DC2626;#10B981;#F59E0B" dur="6s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" stop-color="#DC2626">
-        <animate attributeName="stop-color" values="#DC2626;#10B981;#F59E0B;#DC2626" dur="6s" repeatCount="indefinite"/>
-      </stop>
+    <!-- Left Frosted Glass Panel (subtle smoked cyber-blue wash) -->
+    <linearGradient id="glassPanel" x1="32" y1="24" x2="736" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="52%" stop-color="#06B6D4" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#050807" stop-opacity="0.36"/>
     </linearGradient>
 
-    <!-- Subtle Cyberpunk Grid Pattern -->
+    <!-- Hairline Divider Gradient (#06B6D4 -> #10B981 fade) -->
+    <linearGradient id="dividerGrad" x1="56" y1="181" x2="540" y2="181" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Refined Frame Gradient (cool cyber-blue transition into the lion) -->
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.72"/>
+      <stop offset="32%" stop-color="#10B981" stop-opacity="0.52"/>
+      <stop offset="72%" stop-color="#06B6D4" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <!-- Grid Pattern -->
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#10B981" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#10B981" stroke-opacity="0.065" stroke-width="1"/>
     </pattern>
 
-    <!-- Glow Filter for Eyes & Crimson Core -->
+    <!-- Glow Filter -->
     <filter id="cyberGlow" x="-35%" y="-35%" width="170%" height="170%">
-      <feGaussianBlur stdDeviation="3.5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
     </filter>
+
+    <!-- Hero Gold Gradient -->
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="42%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Shine 1: Emerald -->
+    <linearGradient id="shineGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#10B981" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#10B981" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Shine 2: Cyber-Blue -> Emerald + Crisp Crimson Fringe -->
+    <linearGradient id="shineGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#0EA5E9" stop-opacity="0.6"/>
+      <stop offset="46%" stop-color="#10B981" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#CFFAFE" stop-opacity="0.98"/>
+      <stop offset="55%" stop-color="#10B981" stop-opacity="0.8"/>
+      <stop offset="63%" stop-color="#DC2626" stop-opacity="0.58"/>
+      <stop offset="68%" stop-color="#FCA5A5" stop-opacity="0.32"/>
+      <stop offset="75%" stop-color="#DC2626" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Clip Path for Sweeping Shine -->
+    <clipPath id="nameClip">
+      <text x="56" y="128" font-family="'Chakra Petch', 'Rajdhani', 'Space Grotesk', system-ui, sans-serif"
+            font-weight="800" font-size="56" letter-spacing="3">
+        PRIYAKRITI
+      </text>
+    </clipPath>
+
+    <!-- Left-to-Right Reveal Clip (starts at 0 so it reveals, never disappears) -->
+    <clipPath id="nameRevealClip" clipPathUnits="userSpaceOnUse">
+      <rect x="48" y="66" width="0" height="86">
+        <animate attributeName="width" values="0;0;460" keyTimes="0;0.16;1" dur="4.2s" fill="freeze" repeatCount="1"/>
+      </rect>
+    </clipPath>
   </defs>
 
-  <!-- Card Background & Grid -->
+  <!-- Base Canvas -->
   <rect width="1000" height="240" rx="14" fill="url(#bg)"/>
   <rect width="1000" height="240" rx="14" fill="url(#grid)"/>
-  <rect x="2" y="2" width="996" height="236" rx="12" stroke="url(#cyberBorder)" stroke-width="2.5"/>
+  <rect x="1.5" y="1.5" width="997" height="237" rx="12.5" stroke="url(#frameGrad)" stroke-width="1.8"/>
 
-  <!-- Cyberpunk Corner Brackets (Gold & Crimson) -->
-  <path d="M 16 42 L 16 16 L 42 16" stroke="#FBBF24" stroke-width="3"/>
-  <path d="M 984 198 L 984 224 L 958 224" stroke="#DC2626" stroke-width="3"/>
+  <!-- Frosted Glass Telemetry Backing -->
+  <rect x="30" y="24" width="706" height="192" rx="10" fill="url(#glassPanel)" stroke="#06B6D4" stroke-opacity="0.16"/>
 
-  <!-- Floating Pixelated Sandust / Ember Particles -->
+  <!-- Subtle Corner Brackets -->
+  <path d="M 16 40 L 16 16 L 40 16" stroke="#FBBF24" stroke-width="2.5"/>
+  <path d="M 984 200 L 984 224 L 960 224" stroke="#DC2626" stroke-width="2.5"/>
+
+  <!-- Ambient Ember Particles -->
   <rect x="140" y="200" width="3" height="3" fill="#FBBF24">
     <animate attributeName="y" values="220;20" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.9;0" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0" dur="6s" repeatCount="indefinite"/>
   </rect>
-  <rect x="310" y="210" width="4" height="4" fill="#10B981">
+  <rect x="340" y="210" width="3" height="3" fill="#10B981">
     <animate attributeName="y" values="230;30" dur="8s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.8;0" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.75;0" dur="8s" repeatCount="indefinite"/>
   </rect>
-  <rect x="490" y="190" width="3" height="3" fill="#EF4444">
+  <rect x="540" y="190" width="3" height="3" fill="#DC2626">
     <animate attributeName="y" values="225;15" dur="5.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.95;0" dur="5.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.85;0" dur="5.5s" repeatCount="indefinite"/>
   </rect>
-  <rect x="660" y="215" width="4" height="4" fill="#34D399">
+  <rect x="690" y="215" width="3" height="3" fill="#06B6D4">
     <animate attributeName="y" values="235;25" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.75;0" dur="7s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="750" y="180" width="3" height="3" fill="#F59E0B">
-    <animate attributeName="y" values="210;40" dur="4.5s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0.9;0" dur="4.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0" dur="7s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Vertical Cyberpunk Laser Scanner -->
-  <line x1="0" y1="0" x2="1000" y2="0" stroke="#10B981" stroke-opacity="0.3" stroke-width="2">
-    <animate attributeName="y1" values="10;230;10" dur="7s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="10;230;10" dur="7s" repeatCount="indefinite"/>
+  <!-- Dual-Tone Scanner Lines (Staggered, Low-Glare) -->
+  <line x1="0" y1="0" x2="1000" y2="0" stroke="#10B981" stroke-opacity="0.2" stroke-width="1.5">
+    <animate attributeName="y1" values="12;228;12" dur="7.5s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="12;228;12" dur="7.5s" repeatCount="indefinite"/>
   </line>
-  <line x1="0" y1="0" x2="1000" y2="0" stroke="#DC2626" stroke-opacity="0.32" stroke-width="2">
-    <animate attributeName="y1" values="10;230;10" dur="7s" begin="1.4s" repeatCount="indefinite"/>
-    <animate attributeName="y2" values="10;230;10" dur="7s" begin="1.4s" repeatCount="indefinite"/>
+  <line x1="0" y1="0" x2="1000" y2="0" stroke="#DC2626" stroke-opacity="0.22" stroke-width="1.5">
+    <animate attributeName="y1" values="12;228;12" dur="7.5s" begin="2.4s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="12;228;12" dur="7.5s" begin="2.4s" repeatCount="indefinite"/>
   </line>
 
-  <!-- Rotating HUD Rings Centered at (865, 120) -->
-<!-- Sci-fi HUD reticle around (865, 120) -->
+  <!-- Sci-Fi HUD Reticle Centered at (865, 120) -->
   <g>
+    <!-- Breathing Cyber-Blue Halo -->
+
+    <!-- Centered counter-rotating shade halo pair at (865, 120) -->
+    <circle cx="865" cy="120" r="104" fill="none" stroke="#06B6D4" stroke-opacity="0.16"
+      stroke-width="1.6" stroke-dasharray="28 12 8 18" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate"
+        from="0 865 120" to="360 865 120" dur="26s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.10;0.24;0.10" dur="5.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="865" cy="120" r="108" fill="none" stroke="#FBBF24" stroke-opacity="0.18"
+      stroke-width="1.2" stroke-dasharray="14 16 32 18" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate"
+        from="360 865 120" to="0 865 120" dur="38s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.10;0.22;0.10" dur="6.4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Radial Lock-Leaders Outside r="96" -->
+    <g stroke="#06B6D4" stroke-opacity="0.45" stroke-width="1.2">
+      <line x1="865" y1="12" x2="865" y2="24"/>
+      <line x1="865" y1="216" x2="865" y2="228"/>
+    </g>
+
     <circle cx="865" cy="120" r="96" fill="none" stroke="#10B981" stroke-opacity="0.18" stroke-width="1"/>
     <circle cx="865" cy="120" r="96" fill="none" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.4"
-      pathLength="100" stroke-dasharray="4 6 2 12 4 22">
+            pathLength="100" stroke-dasharray="4 6 2 12 4 22">
       <animateTransform attributeName="transform" type="rotate" from="0 865 120" to="360 865 120" dur="34s" repeatCount="indefinite"/>
     </circle>
     <circle cx="865" cy="120" r="86" fill="none" stroke="#10B981" stroke-opacity="0.55" stroke-width="2.2"
-      stroke-linecap="round" pathLength="100" stroke-dasharray="22 14 9 55">
+            stroke-linecap="round" pathLength="100" stroke-dasharray="22 14 9 55">
       <animateTransform attributeName="transform" type="rotate" from="0 865 120" to="360 865 120" dur="18s" repeatCount="indefinite"/>
     </circle>
     <circle cx="865" cy="120" r="74" fill="none" stroke="#DC2626" stroke-opacity="0.65" stroke-width="1.8"
-      stroke-linecap="square" pathLength="100" stroke-dasharray="16 17 16 51">
+            stroke-linecap="square" pathLength="100" stroke-dasharray="16 17 16 51">
       <animateTransform attributeName="transform" type="rotate" from="360 865 120" to="0 865 120" dur="12s" repeatCount="indefinite"/>
     </circle>
     <g stroke="#FBBF24" stroke-opacity="0.8" stroke-width="1.8" fill="none">
@@ -96,11 +168,12 @@
       <path d="M 792 193 L 807 193 L 812 188 M 792 193 L 792 178 L 797 173"/>
       <path d="M 938 193 L 923 193 L 918 188 M 938 193 L 938 178 L 933 173"/>
     </g>
-    <g fill="#10B981">
-      <polygon points="865,18 869,22 865,26 861,22"/>
-      <polygon points="865,214 869,218 865,222 861,218"/>
-      <polygon points="763,120 767,116 771,120 767,124"/>
-      <polygon points="967,120 963,116 959,120 963,124"/>
+    <!-- #06282E L-Shaped Outer Corners -->
+    <g stroke="#06282E" stroke-opacity="0.95" stroke-width="2.2" stroke-linecap="square" fill="none">
+      <path d="M 769 34 L 769 24 L 779 24"/>
+      <path d="M 961 34 L 961 24 L 951 24"/>
+      <path d="M 769 206 L 769 216 L 779 216"/>
+      <path d="M 961 206 L 961 216 L 951 216"/>
     </g>
     <g>
       <circle cx="865" cy="46" r="3" fill="#DC2626">
@@ -114,16 +187,10 @@
       <line x1="769" y1="120" x2="779" y2="120"/>
       <line x1="951" y1="120" x2="961" y2="120"/>
     </g>
-    <circle cx="865" cy="46" r="2.5" fill="#DC2626">
-      <animateTransform attributeName="transform" type="rotate" from="0 865 120" to="360 865 120" dur="9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
   </g>
 
-  <!-- ================= SOVEREIGN CYBER-LION EMBLEM ================= -->
-  <!-- Scaled to 0.40 and centered at (865, 120) -->
+  <!-- Sovereign Cyber-Lion Emblem (Visor-Free, Raw Emerald Eyes + Sensor Glint) -->
   <g transform="translate(785, 40) scale(0.40)">
-    <!-- Back Crimson Mane Aura (Royal War-Mane) -->
     <polygon points="200,32 164,84 236,84" fill="#991B1B"/>
     <polygon points="122,52 104,114 164,84" fill="#7F1D1D"/>
     <polygon points="278,52 296,114 236,84" fill="#7F1D1D"/>
@@ -135,44 +202,35 @@
     <polygon points="304,264 262,294 252,348 294,326" fill="#7F1D1D"/>
     <polygon points="200,372 162,324 238,324" fill="#991B1B"/>
 
-    <!-- Inner Gold & Amber Crown Mane -->
     <polygon points="200,48 174,94 226,94" fill="#FBBF24"/>
     <polygon points="200,48 200,94 226,94" fill="#D97706"/>
     <polygon points="144,68 134,116 176,98" fill="#F59E0B"/>
     <polygon points="256,68 266,116 224,98" fill="#B45309"/>
-
     <polygon points="88,104 134,116 112,174 72,154" fill="#D97706"/>
     <polygon points="312,104 266,116 288,174 328,154" fill="#B45309"/>
-
     <polygon points="74,184 112,174 118,238 82,232" fill="#B45309"/>
     <polygon points="326,184 288,174 282,238 318,232" fill="#92400E"/>
-
     <polygon points="104,252 136,242 156,304 122,296" fill="#D97706"/>
     <polygon points="296,252 264,242 244,304 278,296" fill="#B45309"/>
     <polygon points="200,348 168,304 232,304" fill="#F59E0B"/>
     <polygon points="200,348 200,304 232,304" fill="#D97706"/>
 
-    <!-- Angular Armored Ears -->
     <polygon points="116,94 96,136 138,132" fill="#FBBF24"/>
     <polygon points="117,106 106,130 130,128" fill="#090D0B"/>
     <polygon points="284,94 304,136 262,132" fill="#D97706"/>
     <polygon points="283,106 294,130 270,128" fill="#090D0B"/>
 
-    <!-- Sculpted Forehead & Heavy Brow Armor -->
     <polygon points="200,88 134,122 146,168 200,148 254,168 266,122" fill="#E07A16"/>
     <polygon points="200,88 168,128 200,148 232,128" fill="#FBBF24"/>
 
-    <!-- Royal Crimson & Emerald Forehead Crest -->
     <polygon points="200,100 188,120 200,138 212,120" fill="#DC2626" filter="url(#cyberGlow)"/>
     <polygon points="200,108 195,120 200,130 205,120" fill="#10B981"/>
 
-    <!-- Sharp Cheekbone Plates + Crimson War-Stripe -->
     <polygon points="134,122 112,194 156,228 170,174" fill="#C2610C"/>
     <polygon points="266,122 288,194 244,228 230,174" fill="#A85108"/>
     <polygon points="122,182 146,192 142,202 118,192" fill="#DC2626"/>
     <polygon points="278,182 254,192 258,202 282,192" fill="#DC2626"/>
 
-    <!-- Dark Brow Shadow & Piercing Emerald Eyes -->
     <polygon points="138,154 182,168 176,176 134,162" fill="#090D0B"/>
     <polygon points="262,154 218,168 224,176 266,162" fill="#090D0B"/>
     <polygon points="142,162 176,172 164,182 138,172" fill="#2EE59D" filter="url(#cyberGlow)">
@@ -182,75 +240,86 @@
       <animate attributeName="opacity" values="1;0.7;1" dur="2.5s" repeatCount="indefinite"/>
     </polygon>
 
-    <!-- Strong Nose Bridge -->
+    <!-- Subtle Optical Sensor Glints on Eyes -->
+    <g fill="#ECFDF5" opacity="0">
+      <polygon points="148,165 162,169 156,175 145,171"/>
+      <polygon points="252,165 238,169 244,175 255,171"/>
+      <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.72;0.75;0.79;1" dur="6.8s" repeatCount="indefinite"/>
+    </g>
+
     <polygon points="178,148 222,148 216,204 184,204" fill="#F59E0B"/>
     <polygon points="200,148 222,148 216,204 200,204" fill="#D97706"/>
 
-    <!-- Confident, Stoic Muzzle & Jaw (Closed Sovereign Expression) -->
     <polygon points="142,204 184,204 200,222 182,250 148,240" fill="#FEF3C7"/>
     <polygon points="258,204 216,204 200,222 218,250 252,240" fill="#FDE68A"/>
-
-    <!-- Sharp Obsidian Nose -->
     <polygon points="184,204 216,204 200,224" fill="#090D0B"/>
 
-    <!-- Firm Jawline & Chin Shield -->
     <polygon points="164,250 236,250 220,264 180,264" fill="#090D0B"/>
     <polygon points="160,264 240,264 218,304 182,304" fill="#FBBF24"/>
     <polygon points="200,264 240,264 218,304 200,304" fill="#D97706"/>
-    <!-- Crimson Chin Gem -->
     <polygon points="200,274 194,284 200,294 206,284" fill="#DC2626"/>
   </g>
 
-  <!-- Top Tag with Blinking Cursor -->
-  <text x="48" y="62" fill="#10B981" font-family="monospace" font-size="14" letter-spacing="2.5">
+  <!-- Top Telemetry Tag -->
+  <text x="56" y="56" fill="#34D399" fill-opacity="0.78"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="2.8">
     // CURIOUS • CODE • RESEARCH • REPEAT
-    <tspan fill="#DC2626" font-weight="bold"> _
+    <tspan fill="#DC2626" font-weight="700"> _
       <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
     </tspan>
   </text>
 
-  <!-- Gold Display Name -->
-<linearGradient id="nameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-  <stop offset="0%" stop-color="#FEF3C7"/>
-  <stop offset="45%" stop-color="#FBBF24"/>
-  <stop offset="100%" stop-color="#B45309"/>
-</linearGradient>
-
-<linearGradient id="shineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-  <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
-  <stop offset="40%" stop-color="#10B981" stop-opacity="0.75"/>
-  <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.95"/>
-  <stop offset="60%" stop-color="#10B981" stop-opacity="0.75"/>
-  <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-</linearGradient>
-
-<clipPath id="nameClip">
-  <text x="60" y="124" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="50" letter-spacing="2">
+  <!-- Gold Display Name (Reveals Behind the Shine) -->
+  <text x="56" y="128" fill="url(#nameGrad)" stroke="#050807" stroke-opacity="0.45" stroke-width="0.75"
+        clip-path="url(#nameRevealClip)"
+        font-family="'Chakra Petch', 'Rajdhani', 'Space Grotesk', system-ui, sans-serif"
+        font-weight="800" font-size="56" letter-spacing="3">
     PRIYAKRITI
   </text>
-</clipPath>
-<text x="54" y="124" fill="url(#nameGrad)"
-      font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="50" letter-spacing="2">
-  PRIYAKRITI
-</text>
 
-<!-- Diagonal shine sweeping through the letters -->
-<g clip-path="url(#nameClip)">
-  <rect x="-120" y="65" width="75" height="80" fill="url(#shineGrad)" transform="skewX(-22)">
-    <animate attributeName="x" values="-180;620;620" keyTimes="0;0.95;1" dur="4.5s" repeatCount="1"/>
-  </rect>
-</g>
+  <!-- Diagonal Shine Pass 1 (Emerald) -->
+  <g clip-path="url(#nameClip)">
+    <rect x="-180" y="68" width="96" height="82" fill="url(#shineGrad1)" transform="skewX(-22)">
+      <animate attributeName="x" values="-180;620;620" keyTimes="0;0.95;1" dur="4.2s" fill="freeze" repeatCount="1"/>
+    </rect>
+  </g>
 
-  <!-- Subtitle -->
-  <text x="48" y="172" fill="#D1FAE5" font-family="monospace" font-size="16" opacity="0.92">
+  <!-- Diagonal Shine Pass 2 (Cyber-Blue / Emerald + Crimson Fringe) -->
+  <g clip-path="url(#nameClip)">
+    <rect x="-180" y="68" width="96" height="82" fill="url(#shineGrad2)" transform="skewX(-22)">
+      <animate attributeName="x" values="-180;620;620" keyTimes="0;0.95;1" dur="3.8s" fill="freeze" repeatCount="1"/>
+    </rect>
+  </g>
+
+  <!-- Subtitle Glitch Ghosts (#DC2626 +2px, #06B6D4 -2px) -->
+  <text x="56" y="168" fill="#DC2626" fill-opacity="0"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5">
+    Hunting down complex problems across code
+    <animate attributeName="x" values="56;58;54;56" keyTimes="0;0.8;0.85;1" dur="5.2s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0;0;0.72;0;0" keyTimes="0;0.78;0.82;0.86;1" dur="5.2s" repeatCount="indefinite"/>
+  </text>
+  <text x="56" y="168" fill="#06B6D4" fill-opacity="0"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5">
+    Hunting down complex problems across code
+    <animate attributeName="x" values="56;54;58;56" keyTimes="0;0.43;0.48;1" dur="6.4s" repeatCount="indefinite"/>
+    <animate attributeName="fill-opacity" values="0;0;0.65;0;0" keyTimes="0;0.42;0.45;0.49;1" dur="6.4s" repeatCount="indefinite"/>
+  </text>
+
+  <!-- Main Subtitle -->
+  <text x="56" y="168" fill="#E2E8F0" fill-opacity="0.9"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5">
     Hunting down complex problems across code
   </text>
 
-  <!-- Bottom Pixel Status Bar (Emerald • Gold • Crimson) -->
-  <rect x="48" y="194" width="8" height="8" fill="#10B981"/>
-  <rect x="62" y="194" width="8" height="8" fill="#F59E0B"/>
-  <rect x="76" y="194" width="8" height="8" fill="#DC2626"/>
-  <text x="94" y="202" fill="#6EE7B7" font-family="monospace" font-size="12" letter-spacing="1.5">
+  <!-- Subtle Hairline Divider (cyber-blue -> emerald fade) -->
+  <line x1="56" y1="181" x2="540" y2="181" stroke="url(#dividerGrad)" stroke-width="1"/>
+
+  <!-- Bottom Status Bar -->
+  <rect x="56" y="193" width="8" height="8" fill="#10B981"/>
+  <rect x="70" y="193" width="8" height="8" fill="#F59E0B"/>
+  <rect x="84" y="193" width="8" height="8" fill="#DC2626"/>
+  <text x="102" y="201" fill="#6EE7B7" fill-opacity="0.82"
+        font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.6">
     SYS.STATUS: ONLINE // EXPLORING &amp; BUILDING
   </text>
 </svg>
